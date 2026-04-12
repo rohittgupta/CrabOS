@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CrabOS
+
+CrabOS is an AI-powered Next.js application that brings autonomous email and calendar management to your workflow.
+
+The platform uses Clerk for authentication, connects with Gmail and Google Calendar, and runs intelligent agent workflows that scan unread emails, extract tasks, draft replies, and schedule events.
+
+## Features
+
+- Secure user authentication with Clerk
+- OAuth integration for Gmail and Google Calendar
+- Autonomous email processing and priority categorization
+- AI-generated task extraction and draft reply creation
+- Calendar event creation from time-sensitive messages
+- Dashboard status, onboarding progress, and agent run summaries
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- Clerk for authentication
+- Google APIs for Gmail and Calendar
+- Drizzle ORM for database access
+- Tailwind CSS + shadcn/ui for styling
+- Zod for schema validation
 
 ## Getting Started
 
-First, run the development server:
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Local development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env` file with the following values:
 
-## Learn More
+```env
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+```
 
-To learn more about Next.js, take a look at the following resources:
+You also need Clerk environment configuration for your project, including the published key and secret. Refer to the Clerk docs for setting up `CLERK_*` variables.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/` — Next.js App Router pages, layouts, and auth flows
+- `components/` — reusable UI components and agent controls
+- `db/` — Drizzle ORM schema and database query helpers
+- `lib/` — Google API helpers, agent logic, and integration code
+- `public/` — static assets
